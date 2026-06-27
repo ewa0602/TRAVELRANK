@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelRank</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="logo" href="#" onclick="showPage('start')"><span>☀</span> travelrank.pl</a>
+    <nav>
+      <button onclick="showPage('start')">Start</button><button onclick="showPage('miejsca')">Miejsca</button>
+      <button onclick="showPage('dodaj')">Dodaj</button><button onclick="showPage('ranking')">Ranking</button>
+      <button onclick="showPage('kontakt')">Kontakt</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="sun"></div><div class="character"></div>
+  <div class="hero-text">
+    <p>Portal podróżniczy</p>
+    <h1>Odkrywaj i oceniaj<br>miejsca turystyczne</h1>
+    <p>Przeglądaj ciekawe kierunki podróży, dodawaj własne miejsca i oceniaj najciekawsze lokalizacje.</p>
+    <a href="#" onclick="showPage('miejsca')">Zobacz miejsca</a>
+  </div>
+</div>
+
+<main>
+  <section class="page active" id="page-start">
+    <div class="card">
+      <h2>O projekcie</h2>
+      <p class="lead">TravelRank to prosta aplikacja internetowa. Użytkownik może dodawać miejsca turystyczne, przeglądać listę, wyszukiwać po nazwie lub kraju, filtrować według kategorii oraz wystawiać oceny.</p>
+      <div class="features">
+        <div><b>➕</b><h3>Dodawanie</h3><p>Nazwa, kraj, miasto, kategoria, opis i zdjęcie.</p></div>
+        <div><b>🔎</b><h3>Wyszukiwanie</h3><p>Szybkie szukanie po nazwie lub kraju.</p></div>
+        <div><b>🏷️</b><h3>Filtrowanie</h3><p>Podział miejsc według kategorii.</p></div>
+        <div><b>⭐</b><h3>Oceny</h3><p>System ocen dla wybranych miejsc.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-miejsca">
+    <h2>Miejsca turystyczne</h2>
+    <div class="filters">
+      <input id="searchInput" placeholder="Szukaj po nazwie lub kraju...">
+      <select id="categoryFilter"><option value="">Wszystkie kategorie</option><option>Zabytki</option><option>Plaże</option><option>Góry</option><option>Miasta</option><option>Natura</option></select>
+    </div>
+    <div class="places" id="placesList"></div>
+  </section>
+
+  <section class="page" id="page-dodaj">
+    <h2>Dodaj lub edytuj miejsce</h2>
+    <form id="placeForm">
+      <input type="hidden" id="editIndex">
+      <div class="form-grid">
+        <p><label>Nazwa</label><input id="name" required placeholder="np. Santorini"></p>
+        <p><label>Kraj</label><input id="country" required placeholder="np. Grecja"></p>
+        <p><label>Miasto</label><input id="city" required placeholder="np. Oia"></p>
+        <p><label>Kategoria</label><select id="category"><option>Zabytki</option><option>Plaże</option><option>Góry</option><option>Miasta</option><option>Natura</option></select></p>
+        <p class="full"><label>Link do zdjęcia</label><input id="image" type="url" required placeholder="https://..."></p>
+        <p class="full"><label>Opis</label><textarea id="description" required placeholder="Krótki opis miejsca..."></textarea></p>
+        <p class="full"><button class="submit">Zapisz miejsce</button></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="page" id="page-szczegoly"><h2>Szczegółowe informacje</h2><div class="card details" id="detailsBox">Wybierz miejsce z listy.</div></section>
+  <section class="page" id="page-ranking"><h2>Ranking miejsc</h2><div id="rankingList"></div></section>
+  <section class="page" id="page-kontakt"><h2>Kontakt</h2><div class="card"><p><b>Zespół projektowy:</b> Ewa Skrzypko oraz Bartłomiej Świerżewski.</p><p><b>Temat projektu:</b> Portal podróżniczy do przeglądania i oceniania miejsc turystycznych.</p></div></section>
+</main>
+
+<footer>© 2026 TravelRank — projekt aplikacji internetowej</footer>
+<script src="script.js"></script>
+</body>
+</html>
